@@ -1,0 +1,1 @@
+A Bootstrap-based chat UI kit for building web chat interfaces and chatbot applications.
