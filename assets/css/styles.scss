@@ -1,7 +1,5 @@
 // Fonts
 
-// @import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
-
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap");
 
 // Variales
@@ -39,6 +37,7 @@ body {
 
 .page-wrapper {
   height: 100%;
+
   @media (min-width: 768px) {
     padding: 50px 0px;
   }
@@ -53,6 +52,7 @@ body {
   max-width: $container-width;
   height: 100%;
   margin: 0 auto;
+
   @media (min-width: 576px) {
     border-radius: 15px;
   }
@@ -65,8 +65,7 @@ body {
 // chat head styles
 
 .chat-head {
-  background: linear-gradient(103deg, #4e5bff 0%, #4e5bff 50%, #6a4eff) 100%
-    center;
+  background: linear-gradient(103deg, #4e5bff 0%, #4e5bff 50%, #6a4eff) 100% center;
   padding: 10px 15px;
   padding-right: 40px;
   position: relative;
@@ -86,6 +85,7 @@ body {
       color: #fff;
       margin-bottom: 2px;
     }
+
     .bot-sub-title {
       font-size: 11px;
       line-height: 13px;
@@ -205,6 +205,7 @@ body {
 
         p {
           margin-bottom: 13px;
+
           &:last-child {
             margin-bottom: 0px;
           }
@@ -222,6 +223,7 @@ body {
     .chat-message {
       width: calc(100% - 34px);
       float: right;
+
       .chat-thread {
         float: left;
         border-top-left-radius: 0px;
@@ -241,6 +243,7 @@ body {
 
     .chat-message {
       float: left;
+
       .chat-thread {
         float: right;
         background: $clr-primary;
@@ -270,6 +273,7 @@ body {
 
   .btn-icon-wrapper {
     width: 104px;
+
     a {
       margin-right: 4px;
     }
@@ -282,9 +286,11 @@ body {
     padding: 0 2px;
     height: 40px;
     font-size: 15px;
+
     &::placeholder {
       color: $clr-icon;
     }
+
     &:focus {
       outline-width: 0;
     }
@@ -298,6 +304,7 @@ body {
     color: $clr-icon;
     cursor: pointer;
     text-decoration: none;
+
     &:focus {
       outline: none;
     }
@@ -305,6 +312,7 @@ body {
 
   .btn-icon-wrapper-right {
     width: 56px;
+
     button {
       margin-right: 4px;
     }
@@ -327,6 +335,7 @@ body {
   clear: both;
   margin-bottom: -10px;
 }
+
 .chat-right {
   .btn-wrapper {
     text-align: right;
@@ -346,6 +355,7 @@ body {
   display: inline-block;
   text-decoration: none;
   box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.03);
+
   &:hover {
     color: $clr-text-light-primary;
     background: $clr-primary;
@@ -365,6 +375,7 @@ body {
   display: inline-block;
   box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.03);
   text-decoration: none;
+
   &:hover,
   &.active {
     color: #fff;
@@ -402,6 +413,7 @@ body {
 
   .card-body {
     padding: 15px 30px;
+
     h4 {
       font-size: 18px;
       margin-bottom: 10px;
@@ -409,6 +421,7 @@ body {
       color: $clr-text-dark-primary;
       font-weight: 700;
     }
+
     p {
       font-size: 14px;
       line-height: 19px;
@@ -479,29 +492,35 @@ body {
   border-radius: 15px;
   border: 1px solid $clr-border-primary;
   background: $clr-light-primary;
+
   .list-item {
     display: flex;
     border-bottom: 1px solid $clr-border-primary;
     padding: 15px;
     align-items: center;
+
     h3 {
       color: $clr-text-dark-primary;
       font-size: 14px;
       margin-bottom: 8px;
       font-weight: 600;
     }
+
     p {
       font-size: 12px;
       margin-bottom: 8px !important;
       color: $clr-text-dark-secondary;
     }
+
     &:last-child {
       border-bottom: 0px;
     }
+
     .left {
       float: left;
       width: calc(100% - 75px);
       margin-right: 5px;
+
       .btn {
         margin-bottom: 0px;
         padding: 4px 12px;
@@ -510,15 +529,18 @@ body {
         margin-top: 4px;
       }
     }
+
     .right {
       float: right;
       width: 70px;
       height: 70px;
+
       img {
         max-width: 100% !important;
       }
     }
   }
+
   .item-last .btn {
     margin-bottom: 5px;
     display: block;
@@ -540,6 +562,7 @@ body {
   border-radius: 15px;
   text-align: center;
   display: inline-block;
+
   &:focus {
     outline: none;
   }
@@ -580,6 +603,7 @@ body {
   text-decoration: none;
   display: block;
   border-bottom: 1px solid $clr-border-primary;
+
   &:last-child {
     border-bottom: 0px;
   }
@@ -607,41 +631,51 @@ body {
   position: relative;
   font-size: 14px;
   color: $clr-text-dark-secondary;
+
   .no-border {
     border: 0px !important;
   }
+
   .owl-nav {
     position: absolute;
     top: -55px;
     width: 100%;
+
     button {
       margin: 0px;
       outline: none;
     }
+
     span {
       font-size: 36px;
       padding: 0px 15px !important;
     }
+
     .owl-next {
       float: right;
     }
   }
+
   .owl-item {
     width: 100% !important;
   }
+
   .time-head {
     border-bottom: 1px solid $clr-border-primary;
     padding: 14px 20px;
     text-align: center;
     color: $clr-text-dark-primary;
   }
+
   .time-row {
     border-bottom: 1px solid $clr-border-primary;
     padding: 17px 20px;
+
     .time {
       padding: 12px 8px;
       border-radius: 25px;
       margin: 0px 12px;
+
       &:hover {
         background-color: $clr-primary;
         color: #fff;
@@ -655,6 +689,7 @@ body {
 // for fixing the zoom issue on iphone
 
 @media screen and (max-width: 767px) {
+
   input,
   select,
   textarea {
@@ -668,32 +703,39 @@ body {
 // emoji
 .emoji-wrap {
   border-top: 1px solid $clr-border-primary;
+
   .emoji-div {
     padding: 10px;
     border-bottom: 1px solid $clr-border-primary;
     max-height: 160px;
     overflow-y: scroll;
     background: #c5e6f5;
+
     .wrap-inner {
       background: #fff;
       border-radius: 15px;
+
       a {
         width: 25%;
         float: left;
         padding: 5px;
       }
+
       img {
         max-width: 100%;
       }
     }
   }
+
   .emoji-footer {
     padding: 10px;
     display: flex;
     background: #fff;
+
     a {
       color: #98a7b3;
     }
+
     p {
       display: inline-block;
       margin-bottom: 0px;
@@ -719,20 +761,24 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+
     .wrap-inner {
       background: #fff;
       border-radius: 15px;
+
       img {
         max-width: 100%;
         max-height: 100%;
       }
     }
   }
+
   .audio-header {
     background-color: #fff;
     padding: 10px;
     display: flex;
     border-bottom: 1px solid red;
+
     p {
       display: inline-block;
       margin-bottom: 0px;
@@ -740,10 +786,12 @@ body {
       margin: 0 auto;
     }
   }
+
   .audio-footer {
     background-color: #fff;
     padding: 10px;
     display: flex;
+
     a {
       color: #98a7b3;
     }
@@ -757,12 +805,12 @@ body {
 }
 
 
-.record-button{
+.record-button {
   height: 115px;
   width: 400px;
   background-position: 50% 50%;
   background-color: red;
   outline: none;
-  border:none;
+  border: none;
   background-image: url("../img/mic.png");
 }
