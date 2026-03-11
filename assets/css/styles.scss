@@ -1,0 +1,768 @@
+// Fonts
+
+// @import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap");
+
+// Variales
+
+$clr-light-primary: #fff;
+$clr-light-secondary: #f0f0f1;
+
+$clr-text-dark-primary: #242428;
+$clr-text-dark-secondary: #666;
+
+$clr-text-light-primary: #fff;
+
+$clr-primary: #4e5bff;
+
+// $clr-secondary: yellow;
+
+$clr-border-primary: #00000020;
+$clr-icon: #98a7b3;
+
+$avatar-size: 24px;
+
+$container-width: 400px; // width for the chat window
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #dcd6d6;
+  color: $clr-text-dark-primary;
+  font-family: "Noto Sans", sans-serif;
+  padding: 0px;
+}
+
+.page-wrapper {
+  height: 100%;
+  @media (min-width: 768px) {
+    padding: 50px 0px;
+  }
+}
+
+.center-div {
+  margin: 0 auto;
+  box-shadow: 0px 0px 200px #d24e58;
+}
+
+.chat-container {
+  max-width: $container-width;
+  height: 100%;
+  margin: 0 auto;
+  @media (min-width: 576px) {
+    border-radius: 15px;
+  }
+
+  @media (max-width: 575px) {
+    max-width: 100%;
+  }
+}
+
+// chat head styles
+
+.chat-head {
+  background: linear-gradient(103deg, #4e5bff 0%, #4e5bff 50%, #6a4eff) 100%
+    center;
+  padding: 10px 15px;
+  padding-right: 40px;
+  position: relative;
+
+  display: flex;
+
+  .head-logo {
+    height: 40px;
+    width: 40px;
+    margin-right: 15px;
+  }
+
+  .title-texts {
+    .bot-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .bot-sub-title {
+      font-size: 11px;
+      line-height: 13px;
+      text-overflow: ellipsis;
+      opacity: 0.7;
+      color: #fff;
+      margin-bottom: 0px;
+    }
+  }
+}
+
+// close button
+
+.close-btn {
+  width: 20px;
+  height: 20px;
+  right: 13px;
+  position: absolute;
+  top: 15px;
+  cursor: pointer;
+
+  &:before {
+    content: "";
+    height: 20px;
+    left: 9px;
+    border-left: 2px solid #fff;
+    position: absolute;
+    -webkit-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+  }
+
+  &:after {
+    content: "";
+    height: 20px;
+    left: 9px;
+    border-left: 2px solid #fff;
+    position: absolute;
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+  }
+}
+
+// close button end
+
+// chat head styles end
+
+// chat body styles
+
+.chat-body {
+  background: $clr-light-primary;
+  padding: 15px;
+  // need to adjust this height based on the change in header and footer hight
+  height: calc(100% - 116px);
+
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+
+  .chat-date {
+    text-align: center;
+    font-weight: 700;
+    font-size: 11px;
+    color: #a7a7aa;
+    margin-bottom: 13px;
+  }
+
+  .chat {
+    clear: both;
+
+    .chat-avatar {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+
+      img {
+        width: $avatar-size;
+        height: $avatar-size;
+        border-radius: 50%;
+        margin-right: 10px;
+      }
+
+      .chat-avatar-text-wrap {
+        display: flex;
+        align-items: center;
+
+        .chat-title {
+          font-size: 13px;
+          font-weight: 700;
+          color: #242428;
+          display: inline-block;
+          margin-right: 8px;
+          line-height: 13px;
+        }
+
+        .chat-time {
+          display: inline-block;
+          font-size: 11px;
+          color: #a7a7aa;
+          line-height: 13px;
+          margin-top: 2px;
+        }
+      }
+    }
+
+    .chat-message {
+      width: 100%;
+
+      .chat-thread {
+        color: $clr-text-dark-primary;
+        background: $clr-light-secondary;
+        margin-bottom: 10px;
+        padding: 12px;
+        display: inline-block;
+        clear: both;
+        font-size: 15px;
+        border-radius: 15px;
+        max-width: 100%;
+
+        p {
+          margin-bottom: 13px;
+          &:last-child {
+            margin-bottom: 0px;
+          }
+        }
+      }
+    }
+  }
+
+  .chat-left {
+    .chat-avatar {
+      margin-right: 15px;
+      float: left;
+    }
+
+    .chat-message {
+      width: calc(100% - 34px);
+      float: right;
+      .chat-thread {
+        float: left;
+        border-top-left-radius: 0px;
+      }
+
+      .chat-time {
+        float: left;
+      }
+    }
+  }
+
+  .chat-right {
+    .chat-avatar {
+      margin-left: 15px;
+      float: right;
+    }
+
+    .chat-message {
+      float: left;
+      .chat-thread {
+        float: right;
+        background: $clr-primary;
+        color: $clr-text-light-primary;
+        border-top-right-radius: 0px;
+      }
+
+      .chat-time {
+        float: right;
+      }
+    }
+  }
+}
+
+// chat body styles end
+
+// chat footer styles
+.chat-footer {
+  border-top: 1px solid $clr-border-primary;
+  background: #fff;
+  padding: 8px 15px;
+
+  .bottom-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .btn-icon-wrapper {
+    width: 104px;
+    a {
+      margin-right: 4px;
+    }
+  }
+
+  input {
+    margin: 0px;
+    border: none;
+    width: calc(100% - 70px);
+    padding: 0 2px;
+    height: 40px;
+    font-size: 15px;
+    &::placeholder {
+      color: $clr-icon;
+    }
+    &:focus {
+      outline-width: 0;
+    }
+  }
+
+  button,
+  a {
+    padding: 0px 2px;
+    border: none;
+    background: none;
+    color: $clr-icon;
+    cursor: pointer;
+    text-decoration: none;
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .btn-icon-wrapper-right {
+    width: 56px;
+    button {
+      margin-right: 4px;
+    }
+  }
+}
+
+// chat footer styles end
+
+// button styles
+
+// Button wrapper
+
+.no-bg {
+  background: none !important;
+  padding: 0px !important;
+}
+
+.btn-wrapper {
+  display: block;
+  clear: both;
+  margin-bottom: -10px;
+}
+.chat-right {
+  .btn-wrapper {
+    text-align: right;
+  }
+}
+
+// coloured buttons
+
+.btn-primary {
+  color: $clr-text-light-primary;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  font-size: 15px;
+  background: $clr-primary;
+  border-color: $clr-primary;
+  display: inline-block;
+  text-decoration: none;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.03);
+  &:hover {
+    color: $clr-text-light-primary;
+    background: $clr-primary;
+  }
+}
+
+// button outline
+
+.btn-outline {
+  border: 1px solid $clr-border-primary;
+  color: $clr-primary;
+  background: $clr-light-primary;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  font-size: 15px;
+  display: inline-block;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.03);
+  text-decoration: none;
+  &:hover,
+  &.active {
+    color: #fff;
+    background: $clr-primary;
+  }
+}
+
+// button outline  end
+
+// button styles end
+
+// carousel card styles
+
+.card {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: $clr-light-primary;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.crsl-card {
+  margin-bottom: 0px;
+  text-align: left;
+  border-radius: 15px;
+  overflow: hidden;
+
+  .card-body {
+    padding: 15px 30px;
+    h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      margin-top: 0px;
+      color: $clr-text-dark-primary;
+      font-weight: 700;
+    }
+    p {
+      font-size: 14px;
+      line-height: 19px;
+      margin-bottom: 10px;
+      color: $clr-text-dark-secondary;
+    }
+  }
+}
+
+// carousel card styles end
+
+// owl carousel styles
+
+.card-carousel {
+  .owl-nav {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+
+    button {
+      outline: none;
+    }
+
+    span {
+      color: $clr-light-primary;
+      padding: 0px 8px 6px 8px;
+      background: $clr-primary;
+      font-size: 36px;
+    }
+
+    .owl-next {
+      float: right;
+    }
+  }
+
+  .owl-dots {
+    display: none;
+  }
+}
+
+// owl carousel styles end
+
+// bootstrap carousel styles
+
+.bootstrap-carousel {
+  .car-buttons {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+  }
+
+  .carousel-control-next,
+  .carousel-control-prev {
+    background: $clr-primary;
+    opacity: 1;
+    top: auto;
+    bottom: auto;
+    padding: 10px 5px;
+    width: auto;
+  }
+}
+
+// bootstrap carousel styles  end
+
+// list
+
+.list-group {
+  border-radius: 15px;
+  border: 1px solid $clr-border-primary;
+  background: $clr-light-primary;
+  .list-item {
+    display: flex;
+    border-bottom: 1px solid $clr-border-primary;
+    padding: 15px;
+    align-items: center;
+    h3 {
+      color: $clr-text-dark-primary;
+      font-size: 14px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    p {
+      font-size: 12px;
+      margin-bottom: 8px !important;
+      color: $clr-text-dark-secondary;
+    }
+    &:last-child {
+      border-bottom: 0px;
+    }
+    .left {
+      float: left;
+      width: calc(100% - 75px);
+      margin-right: 5px;
+      .btn {
+        margin-bottom: 0px;
+        padding: 4px 12px;
+        font-size: 12px;
+        border-radius: 15px;
+        margin-top: 4px;
+      }
+    }
+    .right {
+      float: right;
+      width: 70px;
+      height: 70px;
+      img {
+        max-width: 100% !important;
+      }
+    }
+  }
+  .item-last .btn {
+    margin-bottom: 5px;
+    display: block;
+    min-width: 110px;
+    margin: 0 auto;
+    float: none;
+  }
+}
+
+// list end
+
+// Dropdown button
+
+.dropbtn {
+  background: #fff;
+  color: $clr-text-dark-primary;
+  border: 1px solid $clr-border-primary;
+  padding: 10px 27px;
+  border-radius: 15px;
+  text-align: center;
+  display: inline-block;
+  &:focus {
+    outline: none;
+  }
+}
+
+.dropbtn::after {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 0.255em;
+  vertical-align: 0.255em;
+  content: "";
+  border-top: 0.3em solid;
+  border-right: 0.3em solid transparent;
+  border-bottom: 0;
+  border-left: 0.3em solid transparent;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  min-width: 185px;
+  overflow: auto;
+  border-radius: 15px;
+  border: 1px solid $clr-border-primary;
+  z-index: 100;
+}
+
+.dropdown-content a {
+  color: $clr-text-dark-primary;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+  border-bottom: 1px solid $clr-border-primary;
+  &:last-child {
+    border-bottom: 0px;
+  }
+}
+
+.dropdown a:hover {
+  background: #3dcebc;
+  color: #fff;
+}
+
+.show {
+  display: block;
+}
+
+// dropdown button end
+
+// Time picker
+
+.time-picker {
+  border-radius: 15px;
+  border: 1px solid $clr-border-primary;
+  width: 100%;
+  margin-bottom: 15px;
+  background: #fff;
+  position: relative;
+  font-size: 14px;
+  color: $clr-text-dark-secondary;
+  .no-border {
+    border: 0px !important;
+  }
+  .owl-nav {
+    position: absolute;
+    top: -55px;
+    width: 100%;
+    button {
+      margin: 0px;
+      outline: none;
+    }
+    span {
+      font-size: 36px;
+      padding: 0px 15px !important;
+    }
+    .owl-next {
+      float: right;
+    }
+  }
+  .owl-item {
+    width: 100% !important;
+  }
+  .time-head {
+    border-bottom: 1px solid $clr-border-primary;
+    padding: 14px 20px;
+    text-align: center;
+    color: $clr-text-dark-primary;
+  }
+  .time-row {
+    border-bottom: 1px solid $clr-border-primary;
+    padding: 17px 20px;
+    .time {
+      padding: 12px 8px;
+      border-radius: 25px;
+      margin: 0px 12px;
+      &:hover {
+        background-color: $clr-primary;
+        color: #fff;
+      }
+    }
+  }
+}
+
+// Time picker end
+
+// for fixing the zoom issue on iphone
+
+@media screen and (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    outline: none;
+  }
+}
+
+// for fixing the zoom issue on iphone
+
+// emoji
+.emoji-wrap {
+  border-top: 1px solid $clr-border-primary;
+  .emoji-div {
+    padding: 10px;
+    border-bottom: 1px solid $clr-border-primary;
+    max-height: 160px;
+    overflow-y: scroll;
+    background: #c5e6f5;
+    .wrap-inner {
+      background: #fff;
+      border-radius: 15px;
+      a {
+        width: 25%;
+        float: left;
+        padding: 5px;
+      }
+      img {
+        max-width: 100%;
+      }
+    }
+  }
+  .emoji-footer {
+    padding: 10px;
+    display: flex;
+    background: #fff;
+    a {
+      color: #98a7b3;
+    }
+    p {
+      display: inline-block;
+      margin-bottom: 0px;
+      color: #333;
+      margin: 0 auto;
+    }
+  }
+}
+
+// emoji end
+
+// audio wrap
+
+.audio-wrap {
+  // background-color: #fff;
+  border-top: 1px solid $clr-border-primary;
+
+  .audio-div {
+    padding: 10px;
+    border-bottom: 1px solid $clr-border-primary;
+    max-height: 115px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .wrap-inner {
+      background: #fff;
+      border-radius: 15px;
+      img {
+        max-width: 100%;
+        max-height: 100%;
+      }
+    }
+  }
+  .audio-header {
+    background-color: #fff;
+    padding: 10px;
+    display: flex;
+    border-bottom: 1px solid red;
+    p {
+      display: inline-block;
+      margin-bottom: 0px;
+      color: #333;
+      margin: 0 auto;
+    }
+  }
+  .audio-footer {
+    background-color: #fff;
+    padding: 10px;
+    display: flex;
+    a {
+      color: #98a7b3;
+    }
+  }
+}
+
+// audio wrap end
+
+.hidden {
+  display: none;
+}
+
+
+.record-button{
+  height: 115px;
+  width: 400px;
+  background-position: 50% 50%;
+  background-color: red;
+  outline: none;
+  border:none;
+  background-image: url("../img/mic.png");
+}
